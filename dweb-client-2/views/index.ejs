@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVerify - 전자문서 검증 서비스</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background-color: #134e4a;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 100px auto;
+            background-color: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px #00000010;
+            text-align: center;
+        }
+
+        .service-label {
+            color: #0d9488;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .info {
+            background-color: #f1f5f9;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .start-btn {
+            display: block;
+            background-color: #0d9488;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .start-btn:hover {
+            background-color: #0f766e;
+        }
+
+        .sign-link {
+            display: block;
+            margin-top: 25px;
+            color: #0d9488;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <strong>SecureVerify | Service B</strong>
+
+        <div>
+            <% if (user) { %>
+                <%= user.name %>님
+                <a href="/logout">로그아웃</a>
+            <% } else { %>
+                <a href="/login">로그인</a>
+            <% } %>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <p class="service-label">SERVICE B</p>
+
+        <h1>SecureVerify</h1>
+
+        <h2>전자문서 검증 서비스</h2>
+
+        <p class="subtitle">
+            ECDSA 공개키를 이용하여 전자서명을 검증하고<br>
+            문서의 위변조 여부를 확인합니다.
+        </p>
+
+        <div class="info">
+            <strong>적용 기술</strong><br>
+            ECDSA · P-256 · SHA-256<br>
+            Keycloak 기반 SSO 통합 인증
+        </div>
+
+        <% if (!user) { %>
+            <a class="start-btn" href="/login">
+                로그인하고 시작하기
+            </a>
+        <% } else { %>
+            <a class="start-btn" href="/verify">
+                전자서명 검증하기
+            </a>
+        <% } %>
+
+        <a class="sign-link" href="http://localhost:9000/sign">
+            ← SecureSign (서비스 A)로 이동
+        </a>
+
+    </div>
+
+</body>
+</html>
